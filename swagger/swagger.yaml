@@ -1,0 +1,5024 @@
+openapi: 3.0.2
+info:
+  title: fff_service
+  description: FFF_Application_Service
+  version: 0.1.0
+paths:
+  /healthcheck/:
+    get:
+      tags:
+      - healthcheck
+      summary: Root
+      operationId: root_healthcheck__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /healthcheck/envs:
+    get:
+      tags:
+      - healthcheck
+      summary: Envars
+      operationId: envars_healthcheck_envs_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /user/auth:
+    post:
+      tags:
+      - user
+      summary: Authentication
+      operationId: authentication_user_auth_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserAuthInputSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthenticatedUserSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /user/password-recovery:
+    post:
+      tags:
+      - user
+      summary: Authentication
+      operationId: authentication_user_password_recovery_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordRecoverySchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /user/:
+    post:
+      tags:
+      - user
+      summary: Create User
+      operationId: create_user_user__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /user/{id}:
+    get:
+      tags:
+      - user
+      summary: Get
+      operationId: get_user__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: string
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUserSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - user
+      summary: Update User
+      operationId: update_user_user__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /user/filter:
+    post:
+      tags:
+      - user
+      summary: Filter
+      operationId: filter_user_filter_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterUserSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListUsersSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /project/filter:
+    post:
+      tags:
+      - project
+      summary: Filter
+      operationId: filter_project_filter_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterAdminProjectSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListAdminProjectSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /project/observe/{id}:
+    post:
+      tags:
+      - project
+      summary: Observe
+      operationId: observe_project_observe__id__post
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObserveSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /project/approve/{id}:
+    post:
+      tags:
+      - project
+      summary: Approve
+      operationId: approve_project_approve__id__post
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TypeSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /project/dictate/{id}:
+    post:
+      tags:
+      - project
+      summary: Dictate
+      operationId: dictate_project_dictate__id__post
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DictateSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /project/export:
+    get:
+      tags:
+      - project
+      summary: Export
+      operationId: export_project_export_get
+      parameters:
+      - required: false
+        schema:
+          $ref: '#/components/schemas/ProjectType'
+        name: convocatoria
+        in: query
+      - required: false
+        schema:
+          title: Year
+          type: integer
+        name: year
+        in: query
+      - required: false
+        schema:
+          title: Name
+          type: string
+        name: name
+        in: query
+      - required: false
+        schema:
+          title: Surname
+          type: string
+        name: surname
+        in: query
+      - required: false
+        schema:
+          title: Status
+          type: string
+        name: status
+        in: query
+      - required: false
+        schema:
+          title: Institucion
+          type: string
+        name: institucion
+        in: query
+      - required: false
+        schema:
+          title: State
+          type: string
+        name: state
+        in: query
+      - required: false
+        schema:
+          title: Historial
+          type: boolean
+        name: historial
+        in: query
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /project/record-file/{id}/{type}:
+    get:
+      tags:
+      - project
+      summary: Record File
+      operationId: record_file_project_record_file__id___type__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      - required: true
+        schema:
+          title: Type
+          type: integer
+        name: type
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /call/get-one/{id}:
+    get:
+      tags:
+      - call
+      summary: Filter
+      operationId: filter_call_get_one__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: string
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Filter Call Get One  Id  Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /call/filter:
+    post:
+      tags:
+      - call
+      summary: Filter
+      operationId: filter_call_filter_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CallFilterSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCallsSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /call/availables:
+    get:
+      tags:
+      - call
+      summary: Get Availables
+      operationId: get_availables_call_availables_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailableCallListSchema'
+  /call/availables/{type}:
+    get:
+      tags:
+      - call
+      summary: Get Information List By Type
+      operationId: get_information_list_by_type_call_availables__type__get
+      parameters:
+      - required: true
+        schema:
+          title: Type
+          type: integer
+        name: type
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailableCallListSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /call/terms-and-conditions/{id_call}:
+    get:
+      tags:
+      - call
+      summary: Get Terms And Conditions
+      operationId: get_terms_and_conditions_call_terms_and_conditions__id_call__get
+      parameters:
+      - required: true
+        schema:
+          title: Id Call
+          type: integer
+        name: id_call
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /call/poster/{id_call}:
+    get:
+      tags:
+      - call
+      summary: Get Poster
+      operationId: get_poster_call_poster__id_call__get
+      parameters:
+      - required: true
+        schema:
+          title: Id Call
+          type: integer
+        name: id_call
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /call/beneficiaries/{id}:
+    get:
+      tags:
+      - call
+      summary: Get Beneficiaries
+      operationId: get_beneficiaries_call_beneficiaries__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /call/:
+    post:
+      tags:
+      - call
+      summary: Create
+      operationId: create_call__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCallSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /call/{id}:
+    patch:
+      tags:
+      - call
+      summary: Update
+      operationId: update_call__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCallSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /state/:
+    get:
+      tags:
+      - state
+      summary: Get
+      operationId: get_state__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /award/filter-projects-by-user:
+    post:
+      tags:
+      - award
+      summary: Get By User
+      operationId: get_by_user_award_filter_projects_by_user_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetProjectsSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListProjectSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step1:
+    post:
+      tags:
+      - award
+      summary: Create Award
+      operationId: create_award_award_step1_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAwardSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step1/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step1
+      operationId: update_award_step1_award_step1__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAwardStep1Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step2/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step2
+      operationId: update_award_step2_award_step2__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAwardStep2Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step3:
+    post:
+      tags:
+      - award
+      summary: Create Award Step3
+      operationId: create_award_step3_award_step3_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep3Schema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    delete:
+      tags:
+      - award
+      summary: Delete Award Step3
+      operationId: delete_award_step3_award_step3_delete
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep3DeleteSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step3/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step3
+      operationId: update_award_step3_award_step3__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep3Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step4/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step4
+      operationId: update_award_step4_award_step4__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep4Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step5/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step5
+      operationId: update_award_step5_award_step5__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep5Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/step6/{id}:
+    patch:
+      tags:
+      - award
+      summary: Update Award Step6
+      operationId: update_award_step6_award_step6__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AwardStep6Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/{id}:
+    get:
+      tags:
+      - award
+      summary: Get
+      operationId: get_award__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAwardSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    delete:
+      tags:
+      - award
+      summary: Delete
+      operationId: delete_award__id__delete
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/send/{id}:
+    post:
+      tags:
+      - award
+      summary: Send
+      operationId: send_award_send__id__post
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /award/attachment/{id_project}/{type}/{file_name}:
+    get:
+      tags:
+      - award
+      summary: Get Attachment
+      operationId: get_attachment_award_attachment__id_project___type___file_name__get
+      parameters:
+      - required: true
+        schema:
+          title: Id Project
+          type: integer
+        name: id_project
+        in: path
+      - required: true
+        schema:
+          $ref: '#/components/schemas/ProjectType'
+        name: type
+        in: path
+      - required: true
+        schema:
+          title: File Name
+          type: string
+        name: file_name
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /institution/export:
+    get:
+      tags:
+      - institution
+      summary: Export
+      operationId: export_institution_export_get
+      parameters:
+      - required: false
+        schema:
+          title: Name
+          type: string
+        name: name
+        in: query
+      - required: false
+        schema:
+          $ref: '#/components/schemas/SourceType'
+        name: type
+        in: query
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /institution/:
+    post:
+      tags:
+      - institution
+      summary: Create Institution
+      operationId: create_institution_institution__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInstitutionSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /institution/approve/{id}:
+    put:
+      tags:
+      - institution
+      summary: Approve Institution
+      operationId: approve_institution_institution_approve__id__put
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /institution/{id}:
+    get:
+      tags:
+      - institution
+      summary: Get By Id
+      operationId: get_by_id_institution__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetInstitutionSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    delete:
+      tags:
+      - institution
+      summary: Delete
+      operationId: delete_institution__id__delete
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    patch:
+      tags:
+      - institution
+      summary: Update Institution
+      operationId: update_institution_institution__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInstitutionSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /institution/filter:
+    post:
+      tags:
+      - institution
+      summary: Filter
+      operationId: filter_institution_filter_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterInstitutionSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListInstitutionsSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /cathedra/export:
+    get:
+      tags:
+      - cathedra
+      summary: Export
+      operationId: export_cathedra_export_get
+      parameters:
+      - required: false
+        schema:
+          title: Name
+          type: string
+        name: name
+        in: query
+      - required: false
+        schema:
+          $ref: '#/components/schemas/SourceType'
+        name: source
+        in: query
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /cathedra/:
+    post:
+      tags:
+      - cathedra
+      summary: Create Cathedra
+      operationId: create_cathedra_cathedra__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCathedraSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /cathedra/approve/{id}:
+    put:
+      tags:
+      - cathedra
+      summary: Approve Cathedra
+      operationId: approve_cathedra_cathedra_approve__id__put
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /cathedra/{id}:
+    get:
+      tags:
+      - cathedra
+      summary: Delete
+      operationId: delete_cathedra__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    patch:
+      tags:
+      - cathedra
+      summary: Update Cathedra
+      operationId: update_cathedra_cathedra__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCathedraSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /cathedra/filter:
+    post:
+      tags:
+      - cathedra
+      summary: Filter
+      operationId: filter_cathedra_filter_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterCathedraSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCathedraSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/filter-projects-by-user:
+    post:
+      tags:
+      - subsidy
+      summary: Get By User
+      operationId: get_by_user_subsidy_filter_projects_by_user_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetProjectsSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListProjectSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step1:
+    post:
+      tags:
+      - subsidy
+      summary: Create Subsidy
+      operationId: create_subsidy_subsidy_step1_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubsidySchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step1/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step1
+      operationId: update_subsidy_step1_subsidy_step1__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSubsidyStep1Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step2/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step2
+      operationId: update_subsidy_step2_subsidy_step2__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSubsidyStep2Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step3:
+    post:
+      tags:
+      - subsidy
+      summary: Create Subsidy Step3
+      operationId: create_subsidy_step3_subsidy_step3_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep3Schema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityCreatedSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step3/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step3
+      operationId: update_subsidy_step3_subsidy_step3__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSubsidyStep3Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step4/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step4
+      operationId: update_subsidy_step4_subsidy_step4__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep4Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5a/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 A
+      operationId: update_subsidy_step5_a_subsidy_step5a__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5ASchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5b/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 B
+      operationId: update_subsidy_step5_b_subsidy_step5b__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5BSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5c/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 C
+      operationId: update_subsidy_step5_c_subsidy_step5c__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5CSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5d/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 D
+      operationId: update_subsidy_step5_d_subsidy_step5d__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5DSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5e/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 E
+      operationId: update_subsidy_step5_e_subsidy_step5e__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5ESchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5f/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 F
+      operationId: update_subsidy_step5_f_subsidy_step5f__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5FSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step5g/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step5 G
+      operationId: update_subsidy_step5_g_subsidy_step5g__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep5GSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/step6/{id}:
+    patch:
+      tags:
+      - subsidy
+      summary: Update Subsidy Step6
+      operationId: update_subsidy_step6_subsidy_step6__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubsidyStep6Schema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/{id}:
+    get:
+      tags:
+      - subsidy
+      summary: Get
+      operationId: get_subsidy__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetSubsidySchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    delete:
+      tags:
+      - subsidy
+      summary: Delete
+      operationId: delete_subsidy__id__delete
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/send/{id}:
+    post:
+      tags:
+      - subsidy
+      summary: Send
+      operationId: send_subsidy_send__id__post
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /subsidy/attachment/{id_project}/{type}/{file_name}:
+    get:
+      tags:
+      - subsidy
+      summary: Get Attachment
+      operationId: get_attachment_subsidy_attachment__id_project___type___file_name__get
+      parameters:
+      - required: true
+        schema:
+          title: Id Project
+          type: integer
+        name: id_project
+        in: path
+      - required: true
+        schema:
+          $ref: '#/components/schemas/ProjectType'
+        name: type
+        in: path
+      - required: true
+        schema:
+          title: File Name
+          type: string
+        name: file_name
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /gallery/availables:
+    get:
+      tags:
+      - gallery
+      summary: Get Availables
+      operationId: get_availables_gallery_availables_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalleryAvailableSchema'
+  /admin/{id}:
+    get:
+      tags:
+      - admin
+      summary: Get All
+      operationId: get_all_admin__id__get
+      parameters:
+      - required: true
+        schema:
+          title: Id
+        name: id
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FilterCallSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+    patch:
+      tags:
+      - admin
+      summary: Update User By Admin
+      operationId: update_user_by_admin_admin__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdateUserSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /admin/call/{id}:
+    patch:
+      tags:
+      - admin
+      summary: Update
+      operationId: update_admin_call__id__patch
+      parameters:
+      - required: true
+        schema:
+          title: Id
+          type: integer
+        name: id
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdateCallSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /admin/:
+    post:
+      tags:
+      - admin
+      summary: Create
+      operationId: create_admin__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCallSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /admin/update-content:
+    post:
+      tags:
+      - admin
+      summary: Update Content
+      operationId: update_content_admin_update_content_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContentPDFSSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /resource/static-content:
+    patch:
+      tags:
+      - resource
+      summary: Update Static Content
+      operationId: update_static_content_resource_static_content_patch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStaticContentSchema'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - JWTBearer: []
+  /resource/{file_name}:
+    get:
+      tags:
+      - resource
+      summary: Get
+      operationId: get_resource__file_name__get
+      parameters:
+      - required: true
+        schema:
+          title: File Name
+          type: string
+        name: file_name
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailableCallListSchema'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /resource/:
+    post:
+      tags:
+      - resource
+      summary: Create
+      operationId: create_resource__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateResourceSchema'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /recovery/reset-request:
+    post:
+      tags:
+      - recovery
+      summary: Reset Request
+      operationId: reset_request_recovery_reset_request_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestResetPasswordSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /recovery/confirm-reset/{identifier}/{code}:
+    post:
+      tags:
+      - recovery
+      summary: Confirm Reset
+      operationId: confirm_reset_recovery_confirm_reset__identifier___code__post
+      parameters:
+      - required: true
+        schema:
+          title: Identifier
+          type: integer
+        name: identifier
+        in: path
+      - required: true
+        schema:
+          title: Code
+          type: integer
+        name: code
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /swagger/:
+    get:
+      tags:
+      - swagger
+      summary: Export Openapi
+      operationId: export_openapi_swagger__get
+      parameters:
+      - required: false
+        schema:
+          title: Type
+          type: string
+          default: yaml
+        name: type
+        in: query
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AdminLevel:
+      title: AdminLevel
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      description: An enumeration.
+    AdminUpdateCallSchema:
+      title: AdminUpdateCallSchema
+      type: object
+      properties:
+        description:
+          title: Description
+          type: string
+          description: Nombre de la Convocatoria
+        type:
+          title: Type
+          type: integer
+          description: Tipo de Convocatoria
+        due_date:
+          title: Due Date
+          type: string
+          description: Fecha de cierre
+          format: date-time
+        opening_date:
+          title: Opening Date
+          type: string
+          description: Fecha de vigencia
+          format: date-time
+        enable:
+          title: Enable
+          type: integer
+          description: Habilitada
+        order:
+          title: Order
+          type: integer
+          description: Número de orden
+        order_year:
+          title: Order Year
+          type: integer
+          description: Año de orden
+        terms_conditions_pdf_content:
+          title: Terms Conditions Pdf Content
+          type: string
+          description: Términos y condiciones en pdf, contenido en base64
+        poster_pdf_content:
+          title: Poster Pdf Content
+          type: string
+          description: Afiche en pdf, contenido en base64
+        revisor_date_from:
+          title: Revisor Date From
+          type: string
+          description: Inicio de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_date_to:
+          title: Revisor Date To
+          type: string
+          description: Fin de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_user_id:
+          title: Revisor User Id
+          type: integer
+          description: Usuario revisor asignado a la convocatoria
+      description: Datos de la convocatoria
+    AdminUpdateUserSchema:
+      title: AdminUpdateUserSchema
+      type: object
+      properties:
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento
+        email:
+          title: Email
+          type: string
+          description: Casilla de correo electrónico
+          format: email
+        last_name:
+          title: Last Name
+          type: string
+          description: Apellido
+        first_name:
+          title: First Name
+          type: string
+          description: Nombres
+        birthdate:
+          title: Birthdate
+          type: string
+          description: Fecha de nacimiento
+          format: date
+        address:
+          title: Address
+          type: string
+          description: Domicilio y altura
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia
+        nationality:
+          title: Nationality
+          type: string
+          description: Nacionalidad
+        area_code_phone_contact:
+          title: Area Code Phone Contact
+          type: string
+          description: Código área telefono de contacto
+        number_phone_contact:
+          title: Number Phone Contact
+          type: string
+          description: Número telefono de contacto
+        area_code_phone_contact_alt:
+          title: Area Code Phone Contact Alt
+          type: string
+          description: Código área telefono alternativo
+        number_phone_contact_alt:
+          title: Number Phone Contact Alt
+          type: string
+          description: Número telefono alternativo
+      description: Datos del usuario
+    AuthenticatedUserSchema:
+      title: AuthenticatedUserSchema
+      required:
+      - id_user
+      - access_token
+      - is_admin
+      - admin_level
+      - user_name
+      - email
+      - must_update_email
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Identificador único del usuario
+        access_token:
+          title: Access Token
+          type: string
+          description: Access token del usuario autenticado
+        is_admin:
+          title: Is Admin
+          type: boolean
+          description: Indica si es administrador
+        admin_level:
+          allOf:
+          - $ref: '#/components/schemas/AdminLevel'
+          description: Indica el nivel del administrador
+        user_name:
+          title: User Name
+          type: string
+          description: Nombre del usuario autenticado
+        email:
+          title: Email
+          type: string
+          description: Correo del usuario autenticado
+        must_update_email:
+          title: Must Update Email
+          type: boolean
+          description: Con este flag indico si el usuario debe actualizar el correo
+      description: Datos del usuario
+    AvailableCallListSchema:
+      title: AvailableCallListSchema
+      required:
+      - calls
+      type: object
+      properties:
+        calls:
+          title: Calls
+          type: array
+          items:
+            $ref: '#/components/schemas/AvailableCallSchema'
+      description: Available call list
+    AvailableCallSchema:
+      title: AvailableCallSchema
+      required:
+      - id
+      - description
+      - due_date
+      - type
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identifier call
+        description:
+          title: Description
+          type: string
+          description: Description or name
+        due_date:
+          title: Due Date
+          type: string
+          description: Due date or close date
+          format: date-time
+        type:
+          title: Type
+          type: integer
+          description: Indica cual es el tipo de la convocatoria (1-Premio anual,
+            2-Bienal, 3-Subsidios, 4-Becas)
+      description: Datos del usuario
+    AwardStep3DeleteSchema:
+      title: AwardStep3DeleteSchema
+      required:
+      - id
+      - id_award
+      type: object
+      properties:
+        id:
+          title: Id
+          type: integer
+          description: Id unívoco de del CoAutor.
+        id_award:
+          title: Id Award
+          type: integer
+          description: Id del Premio Anual. Proyecto al que hace referencia.
+      description: Datos de la eliminación del co-autor del Proyecto
+    AwardStep3Schema:
+      title: AwardStep3Schema
+      required:
+      - id_award
+      - co_author_name
+      - co_author_surname
+      - dni_type
+      - dni_number
+      - email
+      - area_code
+      - phone_number
+      - institution_name
+      - zip_code
+      - town
+      type: object
+      properties:
+        id_award:
+          title: Id Award
+          type: integer
+          description: Id del Premio Anual. Proyecto al que hace referencia.
+        co_author_name:
+          title: Co Author Name
+          type: string
+          description: Nombre del co autor del proyecto.
+        co_author_surname:
+          title: Co Author Surname
+          type: string
+          description: Apellido del co autor del proyecto.
+        dni_type:
+          title: Dni Type
+          type: string
+          description: Tipo de documento.
+        dni_number:
+          title: Dni Number
+          type: string
+          description: Número de documento DNI del co autor.
+        email:
+          title: Email
+          type: string
+          description: Dirección de email del co autor.
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono del co autor.
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución en la que se desempeña.
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Domicilio de la institución.
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código Postal de la institución.
+        town:
+          title: Town
+          type: string
+          description: Localidad de la institución.
+        state:
+          title: State
+          type: string
+          description: Provincia de la institución.
+        cathedra:
+          title: Cathedra
+          type: string
+          description: Cátedra en la que se desempeña el co autor.
+        position:
+          title: Position
+          type: string
+          description: Cargo que ocupa el co autor en la institución.
+        college_degree:
+          title: College Degree
+          type: string
+          description: Título Universitario del co autor.
+      description: Datos del Co Autor del Proyecto
+    AwardStep4Schema:
+      title: AwardStep4Schema
+      required:
+      - id_award
+      type: object
+      properties:
+        id_award:
+          title: Id Award
+          type: integer
+          description: Id del Premio Anual. Proyecto al que hace referencia.
+        another_award_fff:
+          title: Another Award Fff
+          type: string
+          description: Indica si recibió otro premio de FFF.
+        another_award:
+          title: Another Award
+          type: string
+          description: Indica si recibió otro de alguna otra institución.
+      description: Datos del Co Autor del Proyecto
+    AwardStep5Schema:
+      title: AwardStep5Schema
+      required:
+      - id_user
+      - involves_human_experimentation
+      - project_content
+      - project_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        involves_human_experimentation:
+          title: Involves Human Experimentation
+          type: boolean
+          description: Indica si este proyecto de investigación involucra experimentación
+            con seres humanos.
+        approval_ethics_committee_content:
+          title: Approval Ethics Committee Content
+          type: string
+          description: Contenido en base64 del archivo de aprobación de un Comité
+            de Ética.
+        approval_ethics_committee_filename:
+          title: Approval Ethics Committee Filename
+          type: string
+          description: Nombre y extensión de archivo de aprobación de un Comité de
+            Ética.
+        informed_consent_model_content:
+          title: Informed Consent Model Content
+          type: string
+          description: Contenido en base64 del archivo modelo consentimiento informado.
+        informed_consent_model_filename:
+          title: Informed Consent Model Filename
+          type: string
+          description: Nombre y extensión de archivo modelo consentimiento informado.
+        project_content:
+          title: Project Content
+          type: string
+          description: Contenido en base64 del archivo modelo de proyecto.
+        project_filename:
+          title: Project Filename
+          type: string
+          description: Nombre del archivo del proyecto.
+      description: Datos del Co Autor del Proyecto
+    AwardStep6Schema:
+      title: AwardStep6Schema
+      required:
+      - id_user
+      - agreement_signed
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        agreement_signed:
+          title: Agreement Signed
+          type: boolean
+          description: Aceptación de los terminos y condiciones.
+    CallFilterSchema:
+      title: CallFilterSchema
+      required:
+      - page
+      - count_per_page
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único de una convocatoria
+        type:
+          title: Type
+          type: integer
+          description: Tipo de convocatoria
+        description:
+          title: Description
+          type: string
+          description: Descripción de la convocatoria
+        order_year:
+          title: Order Year
+          type: integer
+          description: Año de orden de la convocatoria
+        due_date_order:
+          allOf:
+          - $ref: '#/components/schemas/Order'
+          description: Orden de la fecha de cierre de convocatorias
+          default: ASC
+        revisor_user_id:
+          title: Revisor User Id
+          type: integer
+          description: Si se indica, devuelve sólo convocatorias asignadas a ese revisor
+            cuya ventana (revisor_date_from / revisor_date_to) incluya el momento
+            actual
+        page:
+          title: Page
+          type: integer
+          description: Página a mostrar / a partir de...
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Registros a mostrar por página
+      description: Datos de la convocatoria
+    CreateAwardSchema:
+      title: CreateAwardSchema
+      required:
+      - id_user
+      - alias
+      - title
+      - id_call
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Id del usuario.
+        alias:
+          title: Alias
+          type: string
+          description: Seudónimo del Proyecto
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto
+        id_call:
+          title: Id Call
+          type: integer
+          description: ID de la Convocatoria
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+      description: Datos del Proyecto
+    CreateCallSchema:
+      title: CreateCallSchema
+      required:
+      - description
+      - type
+      - due_date
+      - opening_date
+      - enable
+      - order
+      - order_year
+      - terms_conditions_pdf_content
+      - poster_pdf_content
+      type: object
+      properties:
+        description:
+          title: Description
+          type: string
+          description: Nombre de la Convocatoria
+        type:
+          title: Type
+          type: integer
+          description: Tipo de Convocatoria
+        due_date:
+          title: Due Date
+          type: string
+          description: Fecha de cierre
+          format: date-time
+        opening_date:
+          title: Opening Date
+          type: string
+          description: Fecha de vigencia
+          format: date-time
+        enable:
+          title: Enable
+          type: integer
+          description: Habilitada
+        order:
+          title: Order
+          type: integer
+          description: Número de orden
+        order_year:
+          title: Order Year
+          type: integer
+          description: Año de orden
+        terms_conditions_pdf_content:
+          title: Terms Conditions Pdf Content
+          type: string
+          description: Términos y condiciones en pdf, contenido en base64
+        poster_pdf_content:
+          title: Poster Pdf Content
+          type: string
+          description: Afiche en pdf, contenido en base64
+        revisor_date_from:
+          title: Revisor Date From
+          type: string
+          description: Inicio de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_date_to:
+          title: Revisor Date To
+          type: string
+          description: Fin de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_user_id:
+          title: Revisor User Id
+          type: integer
+          description: Usuario revisor asignado a la convocatoria
+      description: Datos de la convocatoria
+    CreateCathedraSchema:
+      title: CreateCathedraSchema
+      required:
+      - name
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la cátedra
+      description: Datos de la cátedra
+    CreateInstitutionSchema:
+      title: CreateInstitutionSchema
+      required:
+      - name
+      - street
+      - postal_code
+      - town
+      - state
+      - id_project
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la institución
+        street:
+          title: Street
+          type: string
+          description: Calle y altura de la institución
+        postal_code:
+          title: Postal Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia, descripción del nombre completa
+        email:
+          title: Email
+          type: string
+          description: Email de la institución
+          format: email
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del telefono indicado
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de telefono
+        id_project:
+          title: Id Project
+          type: integer
+          description: Id del proyecto al cual se incorporó esta institución
+        to_approve:
+          title: To Approve
+          type: boolean
+          description: Indicamos que debe indicar que la institución esta pendiente
+            de aprobación
+      description: Datos de la institutción
+    CreateResourceSchema:
+      title: CreateResourceSchema
+      required:
+      - file_name
+      - content
+      type: object
+      properties:
+        file_name:
+          title: File Name
+          type: string
+          description: Nombre completo del archivo a subir.
+        content:
+          title: Content
+          type: string
+          description: Archivo como rescurso a subir en base64
+      description: Datos de la convocatoria
+    CreateSubsidySchema:
+      title: CreateSubsidySchema
+      required:
+      - id_user
+      - id_call
+      - id_project_type
+      - title
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Id del usuario.
+        id_call:
+          title: Id Call
+          type: integer
+          description: ID de la Convocatoria.
+        id_project_type:
+          title: Id Project Type
+          type: integer
+          description: Id del tipo de proyecto.
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto.
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+      description: Datos del Proyecto
+    CreateUserSchema:
+      title: CreateUserSchema
+      required:
+      - document_type
+      - document_number
+      - email
+      - password
+      - last_name
+      - first_name
+      - birthdate
+      - address
+      - zip_code
+      - town
+      - state
+      - nationality
+      - area_code_phone_contact
+      - number_phone_contact
+      - area_code_phone_contact_alt
+      - number_phone_contact_alt
+      - university_degree
+      - university_issued
+      - graduation_year
+      - registry_number
+      - workplace
+      - position
+      type: object
+      properties:
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento
+        email:
+          title: Email
+          type: string
+          description: Casilla de correo electrónico
+          format: email
+        password:
+          title: Password
+          type: string
+          description: Contraseña de login
+        last_name:
+          title: Last Name
+          type: string
+          description: First Name
+        first_name:
+          title: First Name
+          type: string
+          description: Nombres
+        birthdate:
+          title: Birthdate
+          type: string
+          description: Fecha de nacimiento
+          format: date
+        address:
+          title: Address
+          type: string
+          description: Domicilio y altura
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia
+        nationality:
+          title: Nationality
+          type: string
+          description: Nacionalidad
+        area_code_phone_contact:
+          title: Area Code Phone Contact
+          type: string
+          description: Código área telefono de contacto
+        number_phone_contact:
+          title: Number Phone Contact
+          type: string
+          description: Número telefono de contacto
+        area_code_phone_contact_alt:
+          title: Area Code Phone Contact Alt
+          type: string
+          description: Código área telefono alternativo
+        number_phone_contact_alt:
+          title: Number Phone Contact Alt
+          type: string
+          description: Número telefono alternativo
+        university_degree:
+          title: University Degree
+          type: string
+          description: Título universitario
+        university_issued:
+          title: University Issued
+          type: string
+          description: Universidad que lo expidió
+        graduation_year:
+          title: Graduation Year
+          type: integer
+          description: Año de egreso
+        registry_number:
+          title: Registry Number
+          type: string
+          description: Número de matricula
+        workplace:
+          title: Workplace
+          type: string
+          description: Lugar de trabajo
+        position:
+          title: Position
+          type: string
+          description: Cargo o posición actual
+      description: Datos del usuario
+    DictateSchema:
+      title: DictateSchema
+      required:
+      - type
+      - dictate_type
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/ProjectType'
+          description: Tipo de proyecto.
+        dictate_type:
+          allOf:
+          - $ref: '#/components/schemas/DictateType'
+          description: Tipo de dictamen.
+        observation:
+          title: Observation
+          type: string
+          description: Observacion.
+      description: Datos del dictamen
+    DictateType:
+      title: DictateType
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      type: integer
+      description: An enumeration.
+    EntityCreatedSchema:
+      title: EntityCreatedSchema
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único
+      description: Respuestas de ID
+    FilterAdminProjectSchema:
+      title: FilterAdminProjectSchema
+      type: object
+      properties:
+        order_number:
+          title: Order Number
+          type: string
+          description: Número de orden
+        type:
+          allOf:
+          - $ref: '#/components/schemas/ProjectType'
+          description: Tipo de proyecto
+        first_name:
+          title: First Name
+          type: string
+          description: Nombre de autor
+        last_name:
+          title: Last Name
+          type: string
+          description: Apellido del autor
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Descripcion/nombre de la institución
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectStatus'
+          description: Estado del proyecto
+        state:
+          title: State
+          type: string
+          description: Provincia a la que pertenece el proyecto
+        include_historic:
+          title: Include Historic
+          type: boolean
+          description: Indica si en el filtro incorpora los programas historial
+        year:
+          title: Year
+          type: integer
+          description: Año de la convocatoria
+        page:
+          title: Page
+          type: integer
+          description: Página actual de comienzo
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Filtro de proyecto con fines administrativos
+    FilterCallSchema:
+      title: FilterCallSchema
+      required:
+      - id
+      - description
+      - due_date
+      - type
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identifier call
+        description:
+          title: Description
+          type: string
+          description: Description or name
+        due_date:
+          title: Due Date
+          type: string
+          description: Due date or close date
+          format: date-time
+        opening_date:
+          title: Opening Date
+          type: string
+          description: Opening date
+          format: date-time
+        enable:
+          title: Enable
+          type: integer
+          description: Indicates if the call is available or not
+        type:
+          title: Type
+          type: integer
+          description: Indica cual es el tipo de la convocatoria (1-Premio anual,
+            2-Bienal, 3-Subsidios, 4-Becas)
+        order:
+          title: Order
+          type: integer
+          description: Order number
+        order_year:
+          title: Order Year
+          type: integer
+          description: Year of the order
+        status_code:
+          title: Status Code
+          type: integer
+          description: This retrieves status code
+        revisor_date_from:
+          title: Revisor Date From
+          type: string
+          description: Inicio de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_date_to:
+          title: Revisor Date To
+          type: string
+          description: Fin de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_user_id:
+          title: Revisor User Id
+          type: integer
+          description: Usuario revisor asignado a la convocatoria
+      description: Datos de la convocatoria
+    FilterCathedraSchema:
+      title: FilterCathedraSchema
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la cátedra a buscar
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceType'
+          description: Se indica donde realiza la búsqueda, si la hace sobre los 1.
+            definitivos o 2. temproales
+          default: 2
+        page:
+          title: Page
+          type: integer
+          description: Página actual de comienzo
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Filtro de cathedra
+    FilterInstitutionSchema:
+      title: FilterInstitutionSchema
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la institución a buscar
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceType'
+          description: Se indica donde realiza la búsqueda, si la hace sobre los 1.
+            definitivos o 2. temproales
+          default: 2
+        page:
+          title: Page
+          type: integer
+          description: Página a mostrar / a partir de...
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Registros a mostrar por página
+      description: Filtro de instituciones
+    FilterUserSchema:
+      title: FilterUserSchema
+      required:
+      - page
+      - count_per_page
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único del usuario
+        legajo:
+          title: Legajo
+          type: string
+          description: Legajo
+        apellido:
+          title: Apellido
+          type: string
+          description: Apellido
+        nombre:
+          title: Nombre
+          type: string
+          description: Nombres
+        tipo_documento:
+          allOf:
+          - $ref: '#/components/schemas/TipoDocumento'
+          description: Tipo de documento
+        numero_documento:
+          title: Numero Documento
+          type: string
+          description: Documento número
+        email:
+          title: Email
+          type: string
+          description: Correo electrónico
+          format: email
+        admin_level:
+          title: Admin Level
+          maximum: 3.0
+          minimum: 1.0
+          type: integer
+          description: 'Nivel de admin a filtrar. Valores válidos: 1, 2 o 3. Si no
+            se envía, no se aplica filtro.'
+        page:
+          title: Page
+          type: integer
+          description: Página a mostrar / a partir de...
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Registros a mostrar por página
+      description: Datos del usuario
+    GalleryAvailableSchema:
+      title: GalleryAvailableSchema
+      required:
+      - galleries
+      type: object
+      properties:
+        galleries:
+          title: Galleries
+          type: array
+          items:
+            $ref: '#/components/schemas/GalleryItemSchema'
+          description: Listado de galerias disponibles
+      description: Datos de las galerias disponibles
+    GalleryItemSchema:
+      title: GalleryItemSchema
+      required:
+      - description
+      - type
+      - images
+      type: object
+      properties:
+        description:
+          title: Description
+          type: string
+          description: Indica el nombre de la galería
+        type:
+          title: Type
+          type: integer
+          description: Indica el tipo del programa o si es una galeria especial.
+        images:
+          title: Images
+          type: array
+          items:
+            type: string
+          description: Imagenes disponibles para esta galería
+      description: Datos de una galería disponible
+    GetAdminProjectItemSchema:
+      title: GetAdminProjectItemSchema
+      required:
+      - title
+      - type
+      - email
+      - is_historic
+      type: object
+      properties:
+        id:
+          title: Id
+          type: integer
+          description: Identificador único del usuario
+        order_number:
+          title: Order Number
+          type: string
+          description: Legajo único del proyecto
+        title:
+          title: Title
+          type: string
+          description: Título del proyecto
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectStatus'
+          description: Estado expresado en código
+        type:
+          allOf:
+          - $ref: '#/components/schemas/ProjectType'
+          description: Indica el tipo de proyecto al que pertenece
+        status_description:
+          title: Status Description
+          type: string
+          description: Descripción del estado
+        author:
+          title: Author
+          type: string
+          description: Autor del proyecto
+        first_name:
+          title: First Name
+          type: string
+          description: Nombre del autor
+        last_name:
+          title: Last Name
+          type: string
+          description: Apellido del autor
+        email:
+          title: Email
+          type: string
+          description: Email del autor
+        document:
+          title: Document
+          type: string
+          description: Documento del autor
+        phone_number_contact:
+          title: Phone Number Contact
+          type: string
+          description: Telefono del autor
+        user_id:
+          title: User Id
+          type: string
+          description: Identificador único del usuario
+        is_historic:
+          title: Is Historic
+          type: boolean
+          description: Indica si dentro de la busqueda es historico o no
+      description: Resultado una instancia de proyecto.
+    GetAwardSchema:
+      title: GetAwardSchema
+      required:
+      - id
+      - id_user
+      - alias
+      - title
+      - id_call
+      - call_name
+      - type
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único del premio anual / bienal
+        id_user:
+          title: Id User
+          type: string
+          description: Identificador único del usuario
+        alias:
+          title: Alias
+          type: string
+          description: Seudónimo del Proyecto
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto
+        id_call:
+          title: Id Call
+          type: integer
+          description: ID de la Convocatoria
+        call_name:
+          title: Call Name
+          type: string
+          description: Nombre de la convocatoria
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+        type:
+          title: Type
+          type: integer
+          description: Subtítulo del Proyecto
+        id_institution:
+          title: Id Institution
+          type: integer
+          description: Id de la institución
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución seleccionada
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Dirección de la institución seleccionada
+        id_cathedra:
+          title: Id Cathedra
+          type: integer
+          description: Id de la cátedra
+        cathedra_name:
+          title: Cathedra Name
+          type: string
+          description: Nombre de la cátedra seleccionada
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono
+        another_award_fff:
+          title: Another Award Fff
+          type: string
+        another_award:
+          title: Another Award
+          type: string
+        approval_ethics_committee_filename:
+          title: Approval Ethics Committee Filename
+          type: string
+        informed_consent_model_filename:
+          title: Informed Consent Model Filename
+          type: string
+        project_filename:
+          title: Project Filename
+          type: string
+        agreement_signed:
+          title: Agreement Signed
+          type: boolean
+          description: Indica si el acuerdo y condiciones se encuentra firmado
+        co_author:
+          title: Co Author
+          type: array
+          items:
+            $ref: '#/components/schemas/GetCoAuthor'
+          description: Datos del co-autor seleccionado
+        status:
+          title: Status
+          type: integer
+          description: Estado del proyecto
+        involves_human_experimentation:
+          title: Involves Human Experimentation
+          type: boolean
+          description: Indica si este proyecto de investigación involucra experimentación
+            con seres humanos.
+      description: Datos del premio anual/bienal
+    GetCathedraSchema:
+      title: GetCathedraSchema
+      required:
+      - id
+      - name
+      - to_approve
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único de la cátedra
+        name:
+          title: Name
+          type: string
+          description: Nombre de la cátedra
+        to_approve:
+          title: To Approve
+          type: boolean
+          description: Indica si la cátedra se encuentra aprobada
+      description: Datos del usuario
+    GetCoAuthor:
+      title: GetCoAuthor
+      required:
+      - id
+      - id_award
+      - co_author_name
+      - co_author_surname
+      - document_type
+      - document_number
+      - email
+      - area_code
+      - phone_number
+      - institution_name
+      - town
+      type: object
+      properties:
+        id:
+          title: Id
+          type: integer
+          description: Id unívoco del mimebro.
+        id_award:
+          title: Id Award
+          type: integer
+          description: Id del Premio Anual. Proyecto al que hace referencia.
+        co_author_name:
+          title: Co Author Name
+          type: string
+          description: Nombre del co autor del proyecto.
+        co_author_surname:
+          title: Co Author Surname
+          type: string
+          description: Apellido del co autor del proyecto.
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento.
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento del co-autor.
+        email:
+          title: Email
+          type: string
+          description: Dirección de email del co autor.
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono del co autor.
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución en la que se desempeña.
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Domicilio de la institución.
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código Postal de la institución.
+        town:
+          title: Town
+          type: string
+          description: Localidad de la institución.
+        state:
+          title: State
+          type: string
+          description: Provincia de la institución.
+        cathedra:
+          title: Cathedra
+          type: string
+          description: Cátedra en la que se desempeña el co autor.
+        position:
+          title: Position
+          type: string
+          description: Cargo que ocupa el co autor en la institución.
+        college_degree:
+          title: College Degree
+          type: string
+          description: Título Universitario del co autor.
+      description: Datos del mimebro de premio anual/bienal
+    GetInstitutionSchema:
+      title: GetInstitutionSchema
+      required:
+      - id
+      - name
+      - street
+      - postal_code
+      - town
+      - state
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único de la Institución
+        name:
+          title: Name
+          type: string
+          description: Nombre de la institución
+        street:
+          title: Street
+          type: string
+          description: Calle y altura de la institución
+        postal_code:
+          title: Postal Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia, descripción del nombre completa
+        email:
+          title: Email
+          type: string
+          description: Email de la institución
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del telefono indicado
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de telefono
+        to_approve:
+          title: To Approve
+          type: boolean
+          description: Indica si la institución está pendiente de aprobación
+      description: Datos del usuario
+    GetProjectItemSchema:
+      title: GetProjectItemSchema
+      required:
+      - id
+      - title
+      - author
+      - status_description
+      type: object
+      properties:
+        id:
+          title: Id
+          type: integer
+        registry:
+          title: Registry
+          type: string
+        description:
+          title: Description
+          type: string
+        title:
+          title: Title
+          type: string
+        author:
+          title: Author
+          type: string
+        status:
+          $ref: '#/components/schemas/ProjectStatus'
+        status_description:
+          title: Status Description
+          type: string
+        order_number:
+          title: Order Number
+          type: string
+        observation:
+          title: Observation
+          type: string
+        call_id:
+          title: Call Id
+          type: integer
+        call_name:
+          title: Call Name
+          type: string
+      description: Datos del premio anual/bienal
+    GetProjectsSchema:
+      title: GetProjectsSchema
+      required:
+      - id_user
+      - id_call
+      - page
+      - count_per_page
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Identificador único del usuario
+        id_call:
+          title: Id Call
+          type: integer
+          description: Identificador de la convocatoria
+        type:
+          title: Type
+          type: integer
+          description: Tipo de projecto (1-Premio Anual / 2-Premio Bienal / 3 - Subsidio
+            / 4 - Becas)
+        page:
+          title: Page
+          type: integer
+          description: Página a mostrar / a partir de...
+        count_per_page:
+          title: Count Per Page
+          type: integer
+          description: Registros a mostrar por página
+      description: Datos del usuario
+    GetSubsidyMember:
+      title: GetSubsidyMember
+      required:
+      - id
+      - id_subsidy
+      - sponsor_name
+      - sponsor_surname
+      - document_type
+      - document_number
+      - email
+      - area_code
+      - phone_number
+      - institution_name
+      - town
+      type: object
+      properties:
+        id:
+          title: Id
+          type: integer
+          description: Id unívoco del mimebro.
+        id_subsidy:
+          title: Id Subsidy
+          type: integer
+          description: Id del Subsidio o Beca. Proyecto al que hace referencia.
+        sponsor_name:
+          title: Sponsor Name
+          type: string
+          description: Nombre del co autor del proyecto.
+        sponsor_surname:
+          title: Sponsor Surname
+          type: string
+          description: Apellido del co autor del proyecto.
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento de3 l padrino.
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento del padrino.
+        email:
+          title: Email
+          type: string
+          description: Dirección de email del co autor.
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono del co autor.
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución en la que se desempeña.
+        address:
+          title: Address
+          type: string
+          description: Domicilio de la institución.
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código Postal de la institución.
+        town:
+          title: Town
+          type: string
+          description: Localidad de la institución.
+        state:
+          title: State
+          type: string
+          description: Provincia de la institución.
+        cathedra:
+          title: Cathedra
+          type: string
+          description: Cátedra en la que se desempeña el co autor.
+        position:
+          title: Position
+          type: string
+          description: Cargo que ocupa el co autor en la institución.
+        college_degree:
+          title: College Degree
+          type: string
+          description: Título Universitario del co autor.
+    GetSubsidySchema:
+      title: GetSubsidySchema
+      required:
+      - id
+      - title
+      - id_call
+      - id_user
+      - call_name
+      - type
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único del premio anual / bienal
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto
+        id_call:
+          title: Id Call
+          type: integer
+          description: ID de la Convocatoria
+        id_user:
+          title: Id User
+          type: string
+          description: Identificador único del usuario
+        call_name:
+          title: Call Name
+          type: string
+          description: Nombre de la convocatoria
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+        type:
+          title: Type
+          type: integer
+          description: Subtítulo del Proyecto
+        id_institution:
+          title: Id Institution
+          type: integer
+          description: Id de la institución
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución seleccionada
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Dirección de la institución seleccionada
+        id_cathedra:
+          title: Id Cathedra
+          type: integer
+          description: Id de la cátedra
+        cathedra_name:
+          title: Cathedra Name
+          type: string
+          description: Nombre de la cátedra seleccionada
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono
+        sponsor:
+          title: Sponsor
+          allOf:
+          - $ref: '#/components/schemas/GetSubsidyMember'
+          description: Datos del padrino seleccionado
+        another_award_fff:
+          title: Another Award Fff
+          type: string
+        another_award:
+          title: Another Award
+          type: string
+        involves_human_experimentation:
+          title: Involves Human Experimentation
+          type: boolean
+          description: Indica si este proyecto de investigación involucra experimentación
+            con seres humanos.
+        approval_ethics_committee_filename:
+          title: Approval Ethics Committee Filename
+          type: string
+          description: Nombre y extensión de archivo de aprobación de un Comité de
+            Ética.
+        informed_consent_model_filename:
+          title: Informed Consent Model Filename
+          type: string
+          description: Nombre y extensión de archivo modelo consentimiento informado.
+        objectives_filename:
+          title: Objectives Filename
+          type: string
+          description: Nombre y extensión de archivo de objetivos del trabajo de investigación.
+        results_filename:
+          title: Results Filename
+          type: string
+          description: Nombre y extensión de archivo de resultados esperados de la
+            investigación.
+        precedent_filename:
+          title: Precedent Filename
+          type: string
+          description: Nombre y extensión de archivo de antecedentes sobre el tema
+            de la investigación.
+        quote_filename:
+          title: Quote Filename
+          type: string
+          description: Nombre y extensión de archivo de citas bibliográficas de la
+            investigación.
+        materials_methods_filename:
+          title: Materials Methods Filename
+          type: string
+          description: Nombre y extensión de archivo de materiales y métodos a utilizar
+            en la investigación.
+        curriculum_vitae_filename:
+          title: Curriculum Vitae Filename
+          type: string
+          description: Nombre y extensión de archivo de CV del autor.
+        agreement_signed:
+          title: Agreement Signed
+          type: string
+          description: Indica si el acuerdo y condiciones se encuentra firmado
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectStatus'
+          description: Estado del proyecto
+      description: Datos del subsidio/beca
+    GetUserSchema:
+      title: GetUserSchema
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          title: Id
+          type: string
+          description: Identificador único del usuario
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento
+        email:
+          title: Email
+          type: string
+          description: Casilla de correo electrónico
+        last_name:
+          title: Last Name
+          type: string
+          description: Apellido
+        first_name:
+          title: First Name
+          type: string
+          description: Nombres
+        birthdate:
+          title: Birthdate
+          type: string
+          description: Fecha de nacimiento
+          format: date
+        address:
+          title: Address
+          type: string
+          description: Domicilio y altura
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia
+        nationality:
+          title: Nationality
+          type: string
+          description: Nacionalidad
+        area_code_phone_contact:
+          title: Area Code Phone Contact
+          type: string
+          description: Código área telefono de contacto
+        number_phone_contact:
+          title: Number Phone Contact
+          type: string
+          description: Número telefono de contacto
+        area_code_phone_contact_alt:
+          title: Area Code Phone Contact Alt
+          type: string
+          description: Código área telefono alternativo
+        number_phone_contact_alt:
+          title: Number Phone Contact Alt
+          type: string
+          description: Número telefono alternativo
+        university_degree:
+          title: University Degree
+          type: string
+          description: Título universitario
+        university_issued:
+          title: University Issued
+          type: string
+          description: Universidad que lo expidió
+        graduation_year:
+          title: Graduation Year
+          type: integer
+          description: Año de egreso
+        registry_number:
+          title: Registry Number
+          type: string
+          description: Número de matricula
+        workplace:
+          title: Workplace
+          type: string
+          description: Lugar de trabajo
+        position:
+          title: Position
+          type: string
+          description: Cargo o posición actual
+      description: Datos del usuario
+    HTTPValidationError:
+      title: HTTPValidationError
+      type: object
+      properties:
+        detail:
+          title: Detail
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationError'
+    ListAdminProjectSchema:
+      title: ListAdminProjectSchema
+      required:
+      - projects
+      type: object
+      properties:
+        projects:
+          title: Projects
+          type: array
+          items:
+            $ref: '#/components/schemas/GetAdminProjectItemSchema'
+          description: Resultado de la consulta
+        current_page:
+          title: Current Page
+          type: integer
+          description: Página actual
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Total de páginas a paginar
+        total_records:
+          title: Total Records
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Resultado de la consulta de proyectos.
+    ListCallsSchema:
+      title: ListCallsSchema
+      required:
+      - calls
+      - page
+      - total_pages
+      type: object
+      properties:
+        calls:
+          title: Calls
+          type: array
+          items:
+            $ref: '#/components/schemas/FilterCallSchema'
+          description: Resultado de la consulta
+        page:
+          title: Page
+          type: integer
+          description: Página actual
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Total de páginas a paginar
+      description: Resultado de la consulta de convocatorias.
+    ListCathedraSchema:
+      title: ListCathedraSchema
+      required:
+      - cathedras
+      type: object
+      properties:
+        cathedras:
+          title: Cathedras
+          type: array
+          items:
+            $ref: '#/components/schemas/GetCathedraSchema'
+          description: Resultado de la consulta
+        current_page:
+          title: Current Page
+          type: integer
+          description: Página solicitada
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Cantidad de registros solicitados por página
+        total_records:
+          title: Total Records
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Resultado de la consulta de cathedras.
+    ListInstitutionsSchema:
+      title: ListInstitutionsSchema
+      type: object
+      properties:
+        institutions:
+          title: Institutions
+          type: array
+          items:
+            $ref: '#/components/schemas/GetInstitutionSchema'
+          description: Resultado de la consulta
+        current_page:
+          title: Current Page
+          type: integer
+          description: Página solicitada
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Cantidad de registros solicitados por página
+        total_records:
+          title: Total Records
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Resultado de la consulta de usuarios.
+    ListProjectSchema:
+      title: ListProjectSchema
+      required:
+      - projects
+      type: object
+      properties:
+        projects:
+          title: Projects
+          type: array
+          items:
+            $ref: '#/components/schemas/GetProjectItemSchema'
+          description: Resultado de la consulta
+        current_page:
+          title: Current Page
+          type: integer
+          description: Página actual
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Total de páginas a paginar
+        total_records:
+          title: Total Records
+          type: integer
+          description: Cantidad de registros solicitados por página
+      description: Resultado de la consulta de proyectos.
+    ListUsersSchema:
+      title: ListUsersSchema
+      required:
+      - users
+      - page
+      - total_pages
+      type: object
+      properties:
+        users:
+          title: Users
+          type: array
+          items:
+            $ref: '#/components/schemas/GetUserSchema'
+          description: Resultado de la consulta
+        page:
+          title: Page
+          type: integer
+          description: Página actual
+        total_pages:
+          title: Total Pages
+          type: integer
+          description: Total de páginas a paginar
+      description: Resultado de la consulta de usuarios.
+    ObserveSchema:
+      title: ObserveSchema
+      required:
+      - type
+      - comments
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/ProjectType'
+          description: Tipo de proyecto al cual se hace referencia.
+        comments:
+          title: Comments
+          type: string
+          description: Dentro de comments se indica la observacion del proyecto.
+    Order:
+      title: Order
+      enum:
+      - ASC
+      - DESC
+      type: string
+      description: An enumeration.
+    PasswordRecoverySchema:
+      title: PasswordRecoverySchema
+      required:
+      - email
+      type: object
+      properties:
+        email:
+          title: Email
+          type: string
+          description: Email con el que se autenticará el usuario
+          format: email
+      description: Email del usuario
+    ProjectStatus:
+      title: ProjectStatus
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 99
+      - 100
+      type: integer
+      description: An enumeration.
+    ProjectType:
+      title: ProjectType
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      description: An enumeration.
+    RequestResetPasswordSchema:
+      title: RequestResetPasswordSchema
+      required:
+      - document
+      - email
+      - birthdate
+      type: object
+      properties:
+        document:
+          title: Document
+          type: string
+          description: Número de documento del solicitante
+        email:
+          title: Email
+          type: string
+          description: Email del solicitante
+          format: email
+        birthdate:
+          title: Birthdate
+          type: string
+          description: Fecha de nacimiento del solicitante
+          format: date
+    ResetPasswordSchema:
+      title: ResetPasswordSchema
+      required:
+      - new_password
+      - validate_new_password
+      type: object
+      properties:
+        identifier:
+          title: Identifier
+          type: integer
+        verification_code:
+          title: Verification Code
+          type: integer
+          description: Código de verificación recibido por email.
+        new_password:
+          title: New Password
+          type: string
+          description: Nuevo possword ingresado por el usuario
+        validate_new_password:
+          title: Validate New Password
+          type: string
+          description: Verificación del nuevo password indicado
+    SourceType:
+      title: SourceType
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      description: An enumeration.
+    SubsidyStep3Schema:
+      title: SubsidyStep3Schema
+      required:
+      - id_subsidy
+      - sponsor_name
+      - sponsor_surname
+      - dni_type
+      - dni_number
+      - email
+      - area_code
+      - phone_number
+      - institution_name
+      - zip_code
+      type: object
+      properties:
+        id_subsidy:
+          title: Id Subsidy
+          type: integer
+          description: Id del Subsidio. Proyecto al que hace referencia.
+        sponsor_name:
+          title: Sponsor Name
+          type: string
+          description: Nombre del padrino del proyecto.
+        sponsor_surname:
+          title: Sponsor Surname
+          type: string
+          description: Apellido del padrino del proyecto.
+        dni_type:
+          title: Dni Type
+          type: string
+          description: Tipo de documento.
+        dni_number:
+          title: Dni Number
+          type: string
+          description: Número de documento DNI del padrino.
+        email:
+          title: Email
+          type: string
+          description: Dirección de email del padrino.
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono del padrino.
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución en la que se desempeña.
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Domicilio de la institución.
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código Postal de la institución.
+        town:
+          title: Town
+          type: string
+          description: Localidad de la institución.
+        state:
+          title: State
+          type: string
+          description: Provincia de la institución.
+        cathedra:
+          title: Cathedra
+          type: string
+          description: Cátedra en la que se desempeña el padrino.
+        position:
+          title: Position
+          type: string
+          description: Cargo que ocupa el padrino en la institución.
+        college_degree:
+          title: College Degree
+          type: string
+          description: Título Universitario del padrino.
+      description: Datos del Padrino del Proyecto
+    SubsidyStep4Schema:
+      title: SubsidyStep4Schema
+      type: object
+      properties:
+        another_award_fff:
+          title: Another Award Fff
+          type: string
+          description: Indica si recibió otro premio de FFF.
+        another_award:
+          title: Another Award
+          type: string
+          description: Indica si recibió otro de alguna otra institución.
+      description: Datos de otros premios en los que haya participado
+    SubsidyStep5ASchema:
+      title: SubsidyStep5ASchema
+      required:
+      - id_user
+      - involves_human_experimentation
+      - approval_ethics_committee_content
+      - approval_ethics_committee_filename
+      - informed_consent_model_content
+      - informed_consent_model_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        involves_human_experimentation:
+          title: Involves Human Experimentation
+          type: boolean
+          description: Indica si este proyecto de investigación involucra experimentación
+            con seres humanos.
+        approval_ethics_committee_content:
+          title: Approval Ethics Committee Content
+          type: string
+          description: Contenido en base64 del archivo de aprobación de un Comité
+            de Ética.
+        approval_ethics_committee_filename:
+          title: Approval Ethics Committee Filename
+          type: string
+          description: Nombre y extensión de archivo de aprobación de un Comité de
+            Ética.
+        informed_consent_model_content:
+          title: Informed Consent Model Content
+          type: string
+          description: Contenido en base64 del archivo modelo consentimiento informado.
+        informed_consent_model_filename:
+          title: Informed Consent Model Filename
+          type: string
+          description: Nombre y extensión de archivo modelo consentimiento informado.
+      description: Carga de archivos para el proyecto. Paso A
+    SubsidyStep5BSchema:
+      title: SubsidyStep5BSchema
+      required:
+      - id_user
+      - objectives_content
+      - objectives_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        objectives_content:
+          title: Objectives Content
+          type: string
+          description: Contenido en base64 del archivo de objetivos del trabajo de
+            investigación.
+        objectives_filename:
+          title: Objectives Filename
+          type: string
+          description: Nombre y extensión de archivo de objetivos del trabajo de investigación.
+      description: Carga de archivos para el proyecto. Paso B
+    SubsidyStep5CSchema:
+      title: SubsidyStep5CSchema
+      required:
+      - id_user
+      - results_content
+      - results_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        results_content:
+          title: Results Content
+          type: string
+          description: Contenido en base64 del archivo de resultados esperados de
+            la investigación.
+        results_filename:
+          title: Results Filename
+          type: string
+          description: Nombre y extensión de archivo de resultados esperados de la
+            investigación.
+      description: Carga de archivos para el proyecto. Paso C
+    SubsidyStep5DSchema:
+      title: SubsidyStep5DSchema
+      required:
+      - id_user
+      - precedent_content
+      - precedent_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        precedent_content:
+          title: Precedent Content
+          type: string
+          description: Contenido en base64 del archivo de antecedentes sobre el tema
+            de la investigación.
+        precedent_filename:
+          title: Precedent Filename
+          type: string
+          description: Nombre y extensión de archivo de antecedentes sobre el tema
+            de la investigación.
+      description: Carga de archivos para el proyecto. Paso D
+    SubsidyStep5ESchema:
+      title: SubsidyStep5ESchema
+      required:
+      - id_user
+      - quote_content
+      - quote_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        quote_content:
+          title: Quote Content
+          type: string
+          description: Contenido en base64 del archivo de citas bibliográficas de
+            la investigación.
+        quote_filename:
+          title: Quote Filename
+          type: string
+          description: Nombre y extensión de archivo de citas bibliográficas de la
+            investigación.
+      description: Carga de archivos para el proyecto. Paso E
+    SubsidyStep5FSchema:
+      title: SubsidyStep5FSchema
+      required:
+      - id_user
+      - materials_methods_content
+      - materials_methods_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        materials_methods_content:
+          title: Materials Methods Content
+          type: string
+          description: Contenido en base64 del archivo de materiales y métodos a utilizar
+            en la investigación.
+        materials_methods_filename:
+          title: Materials Methods Filename
+          type: string
+          description: Nombre y extensión de archivo de materiales y métodos a utilizar
+            en la investigación.
+      description: Carga de archivos para el proyecto. Paso F
+    SubsidyStep5GSchema:
+      title: SubsidyStep5GSchema
+      required:
+      - id_user
+      - curriculum_vitae_content
+      - curriculum_vitae_filename
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        curriculum_vitae_content:
+          title: Curriculum Vitae Content
+          type: string
+          description: Contenido en base64 del archivo de CV del autor.
+        curriculum_vitae_filename:
+          title: Curriculum Vitae Filename
+          type: string
+          description: Nombre y extensión de archivo de CV del autor.
+      description: Carga de archivos para el proyecto. Paso G
+    SubsidyStep6Schema:
+      title: SubsidyStep6Schema
+      required:
+      - id_user
+      - agreement_signed
+      type: object
+      properties:
+        id_user:
+          title: Id User
+          type: integer
+          description: Usuario al cual hace referencia el proyecto.
+        agreement_signed:
+          title: Agreement Signed
+          type: boolean
+          description: Aceptación de los terminos y condiciones.
+    TipoDocumento:
+      title: TipoDocumento
+      enum:
+      - DNI
+      - CI
+      type: string
+      description: An enumeration.
+    TypeSchema:
+      title: TypeSchema
+      required:
+      - type
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/ProjectType'
+          description: Tipo de proyecto al cual se hace referencia.
+    UpdateAwardStep1Schema:
+      title: UpdateAwardStep1Schema
+      type: object
+      properties:
+        alias:
+          title: Alias
+          type: string
+          description: Seudónimo del Proyecto
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+      description: Datos del Proyecto
+    UpdateAwardStep2Schema:
+      title: UpdateAwardStep2Schema
+      required:
+      - id_institution
+      - id_cathedra
+      - area_code
+      - phone_number
+      type: object
+      properties:
+        id_institution:
+          title: Id Institution
+          type: integer
+          description: Id de la institución
+        id_cathedra:
+          title: Id Cathedra
+          type: integer
+          description: Id de la cátedra
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono
+      description: Datos del Proyecto
+    UpdateCallSchema:
+      title: UpdateCallSchema
+      type: object
+      properties:
+        description:
+          title: Description
+          type: string
+          description: Nombre de la Convocatoria
+        type:
+          title: Type
+          type: integer
+          description: Tipo de Convocatoria
+        due_date:
+          title: Due Date
+          type: string
+          description: Fecha de cierre
+          format: date-time
+        opening_date:
+          title: Opening Date
+          type: string
+          description: Fecha de vigencia
+          format: date-time
+        enable:
+          title: Enable
+          type: integer
+          description: Habilitada
+        order:
+          title: Order
+          type: integer
+          description: Número de orden
+        order_year:
+          title: Order Year
+          type: integer
+          description: Año de orden
+        revisor_date_from:
+          title: Revisor Date From
+          type: string
+          description: Inicio de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_date_to:
+          title: Revisor Date To
+          type: string
+          description: Fin de la ventana en la que el revisor puede ver los proyectos
+          format: date-time
+        revisor_user_id:
+          title: Revisor User Id
+          type: integer
+          description: Usuario revisor asignado a la convocatoria
+      description: Datos de la convocatoria
+    UpdateCathedraSchema:
+      title: UpdateCathedraSchema
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la cátedra
+        to_approve:
+          title: To Approve
+          type: boolean
+          description: Indicamos si se debe aprobar la cátedra
+      description: Datos de la cátedra
+    UpdateContentPDFSSchema:
+      title: UpdateContentPDFSSchema
+      type: object
+      properties:
+        scholarship_beneficiaries_pdf:
+          title: Scholarship Beneficiaries Pdf
+          type: string
+          description: Becas Beneficiarios, contenido en base64
+        subsidy_beneficiaries_pdf:
+          title: Subsidy Beneficiaries Pdf
+          type: string
+          description: Subsidio premiados hasta la fecha, contenido en base64
+        annual_award_beneficiaries_pdf:
+          title: Annual Award Beneficiaries Pdf
+          type: string
+          description: Premio anual premiados hasta la fecha, contenido en base64
+        annual_biennal_beneficiaries_pdf:
+          title: Annual Biennal Beneficiaries Pdf
+          type: string
+          description: Premio bienal premiados hasta la fecha, contenido en base64
+        report_rural_scholarship_study_pdf:
+          title: Report Rural Scholarship Study Pdf
+          type: string
+          description: Informe Becas estudio escuelas rurales, contenido en base64
+        report_rural_scholarship_construction_pdf:
+          title: Report Rural Scholarship Construction Pdf
+          type: string
+          description: Programa Construcción escuelas rurales, contenido en base64
+        good_public_beneficial_institution_pdf:
+          title: Good Public Beneficial Institution Pdf
+          type: string
+          description: Afiche en pdf, contenido en base64
+      description: Datos de la convocatoria
+    UpdateInstitutionSchema:
+      title: UpdateInstitutionSchema
+      type: object
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Nombre de la institución
+        street:
+          title: Street
+          type: string
+          description: Calle y altura de la institución
+        postal_code:
+          title: Postal Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia, descripción del nombre completa
+        email:
+          title: Email
+          type: string
+          description: Email de la institución
+          format: email
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del telefono indicado
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de telefono
+        to_approve:
+          title: To Approve
+          type: boolean
+          description: Indicamos que debe indicar que la institución esta pendiente
+            de aprobación
+      description: Datos de la institutción
+    UpdateStaticContentSchema:
+      title: UpdateStaticContentSchema
+      type: object
+      properties:
+        escuela_rurales_becas_estudio:
+          title: Escuela Rurales Becas Estudio
+          type: string
+          description: Informe de becas para escuelas rurales (PDF en base64)
+        escuela_rurales_construccion:
+          title: Escuela Rurales Construccion
+          type: string
+          description: Programa de construcción de escuelas rurales (PDF en base64)
+        fundacion_estatuto:
+          title: Fundacion Estatuto
+          type: string
+          description: Estatuto de la fundación (PDF en base64)
+        bien_publico_inst_beneficas:
+          title: Bien Publico Inst Beneficas
+          type: string
+          description: Listado de instituciones benéficas (PDF en base64)
+      description: 'Contenido estático de la fundación. Cada propiedad es base64 opcional;
+
+        las que llegan en null o vacías no actualizan el archivo correspondiente.'
+    UpdateSubsidyStep1Schema:
+      title: UpdateSubsidyStep1Schema
+      required:
+      - title
+      type: object
+      properties:
+        title:
+          title: Title
+          type: string
+          description: Título del Proyecto
+        sub_title:
+          title: Sub Title
+          type: string
+          description: Subtítulo del Proyecto
+      description: Datos del Proyecto
+    UpdateSubsidyStep2Schema:
+      title: UpdateSubsidyStep2Schema
+      required:
+      - id_institution
+      - id_cathedra
+      - area_code
+      - phone_number
+      type: object
+      properties:
+        id_institution:
+          title: Id Institution
+          type: integer
+          description: Id de la institución
+        id_cathedra:
+          title: Id Cathedra
+          type: integer
+          description: Id de la cátedra
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono
+      description: Datos del Proyecto
+    UpdateSubsidyStep3Schema:
+      title: UpdateSubsidyStep3Schema
+      required:
+      - zip_code
+      type: object
+      properties:
+        sponsor_name:
+          title: Sponsor Name
+          type: string
+          description: Nombre del padrino del proyecto.
+        sponsor_surname:
+          title: Sponsor Surname
+          type: string
+          description: Apellido del padrino del proyecto.
+        dni_type:
+          title: Dni Type
+          type: string
+          description: Tipo de documento.
+        dni_number:
+          title: Dni Number
+          type: string
+          description: Número de documento DNI del padrino.
+        email:
+          title: Email
+          type: string
+          description: Dirección de email del padrino.
+        area_code:
+          title: Area Code
+          type: string
+          description: Código de área del teléfono
+        phone_number:
+          title: Phone Number
+          type: string
+          description: Número de teléfono del padrino.
+        institution_name:
+          title: Institution Name
+          type: string
+          description: Nombre de la institución en la que se desempeña.
+        institution_address:
+          title: Institution Address
+          type: string
+          description: Domicilio de la institución.
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código Postal de la institución.
+        town:
+          title: Town
+          type: string
+          description: Localidad de la institución.
+        state:
+          title: State
+          type: string
+          description: Provincia de la institución.
+        cathedra:
+          title: Cathedra
+          type: string
+          description: Cátedra en la que se desempeña el padrino.
+        position:
+          title: Position
+          type: string
+          description: Cargo que ocupa el padrino en la institución.
+        college_degree:
+          title: College Degree
+          type: string
+          description: Título Universitario del padrino.
+      description: Actualización de los datos del Padrino del Proyecto
+    UpdateUserSchema:
+      title: UpdateUserSchema
+      type: object
+      properties:
+        document_type:
+          title: Document Type
+          type: string
+          description: Tipo de documento
+        document_number:
+          title: Document Number
+          type: string
+          description: Número de documento
+        email:
+          title: Email
+          type: string
+          description: Casilla de correo electrónico
+          format: email
+        password:
+          title: Password
+          type: string
+          description: Contraseña de login
+        last_name:
+          title: Last Name
+          type: string
+          description: Apellido
+        first_name:
+          title: First Name
+          type: string
+          description: Nombres
+        birthdate:
+          title: Birthdate
+          type: string
+          description: Fecha de nacimiento
+          format: date
+        address:
+          title: Address
+          type: string
+          description: Domicilio y altura
+        zip_code:
+          title: Zip Code
+          type: string
+          description: Código postal
+        town:
+          title: Town
+          type: string
+          description: Localidad
+        state:
+          title: State
+          type: string
+          description: Provincia
+        nationality:
+          title: Nationality
+          type: string
+          description: Nacionalidad
+        area_code_phone_contact:
+          title: Area Code Phone Contact
+          type: string
+          description: Código área telefono de contacto
+        number_phone_contact:
+          title: Number Phone Contact
+          type: string
+          description: Número telefono de contacto
+        area_code_phone_contact_alt:
+          title: Area Code Phone Contact Alt
+          type: string
+          description: Código área telefono alternativo
+        number_phone_contact_alt:
+          title: Number Phone Contact Alt
+          type: string
+          description: Número telefono alternativo
+        university_degree:
+          title: University Degree
+          type: string
+          description: Título universitario
+        university_issued:
+          title: University Issued
+          type: string
+          description: Universidad que lo expidió
+        graduation_year:
+          title: Graduation Year
+          type: integer
+          description: Año de egreso
+        registry_number:
+          title: Registry Number
+          type: string
+          description: Número de matricula
+        workplace:
+          title: Workplace
+          type: string
+          description: Lugar de trabajo
+        position:
+          title: Position
+          type: string
+          description: Cargo o posición actual
+      description: Datos del usuario
+    UserAuthInputSchema:
+      title: UserAuthInputSchema
+      required:
+      - user
+      - password
+      type: object
+      properties:
+        user:
+          title: User
+          type: string
+          description: Mail o docuemnto con el que se autenticará el usuario
+        password:
+          title: Password
+          type: string
+          description: Contraseña del mail indicado
+        application:
+          title: Application
+          type: string
+          description: Indica el nombre de la app que se desea autenticar
+      description: Datos del usuario
+    ValidationError:
+      title: ValidationError
+      required:
+      - loc
+      - msg
+      - type
+      type: object
+      properties:
+        loc:
+          title: Location
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+  securitySchemes:
+    JWTBearer:
+      type: http
+      scheme: bearer
